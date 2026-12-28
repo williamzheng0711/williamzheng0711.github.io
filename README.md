@@ -10,7 +10,12 @@ needed. Push the page and the list as normal.
 
 The page includes a generated `packages/journey-sphere/embed.js` module and a
 `<journey-sphere>` element. `JS/site.js` gives the element the personal list and
-connects the page's Reset button. The small map runtime is served with this site.
+connects the page's Reset button. It also sets country colors and tooltip names
+for this site. The atlas entry `Sydney, AUS` appears as `City of Sydney, AUS`.
+Australia's ochre (`#BF9A66`) comes from the kangaroo on the
+[Commonwealth Coat of Arms](https://www.cpbr.gov.au/emblems/commonwealth-coat-of-arms.html).
+
+The small map runtime is served with this site.
 Geographic data loads directly from a full commit SHA of the JourneySphere
 repository through `data-base-url`. This avoids jsDelivr's 50 MB package limit,
 which can return 403 for this atlas even when some files remain cached.

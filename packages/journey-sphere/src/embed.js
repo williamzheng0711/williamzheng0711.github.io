@@ -337,6 +337,11 @@ export class JourneySphereElement extends HTMLElementBase {
       }
     };
     assertCurrent();
+    if (this.displayNames) {
+      for (const [id, name] of Object.entries(places.labels)) {
+        if (Object.hasOwn(this.displayNames, name)) places.labels[id] = this.displayNames[name];
+      }
+    }
     const automatic = initialView(places.visited, initialCountries, this._mapElement);
     const view = this._view(automatic);
     if (this._journey && this._activeDataUrl === embedDataUrl.href) {
@@ -360,7 +365,7 @@ export class JourneySphereElement extends HTMLElementBase {
       journey = await createCompiledJourneySphere(target, {
         leaflet: L, dataUrl, manifest, worldData: world,
         visited: places.visited, labels: places.labels, initialCountries,
-        backgroundDetails: false, ...view, signal,
+        colors: this.colors, backgroundDetails: false, ...view, signal,
         onError: error => {
           if (!signal.aborted) this.dispatchEvent(new CustomEvent('journey-error', { detail: error, bubbles: true, composed: true }));
         },

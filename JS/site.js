@@ -7,7 +7,7 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: '-35% 0px -55% 0px' });
 navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean).forEach(section => observer.observe(section));
 
-// The homepage supplies only personal place names; JourneySphere owns map assets.
+// JourneySphere resolves the place list and renders the map.
 const element = document.querySelector('journey-sphere');
 async function renderTravelMap() {
   if (!element) return;
@@ -16,6 +16,9 @@ async function renderTravelMap() {
     if (!response.ok) throw new Error('Travel record could not be loaded.');
     const places = await response.json();
     await customElements.whenDefined('journey-sphere');
+    // Ochre from the kangaroo on the Australian coat of arms.
+    element.colors = { AUS: '#BF9A66' };
+    element.displayNames = { 'Sydney, AUS': 'City of Sydney, AUS' };
     element.places = places;
     const journey = await element.ready;
     window.journeySphere = journey;
